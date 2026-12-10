@@ -57063,14 +57063,16 @@ async function validateSubscription() {
     const serverUrl = process.env.GITHUB_SERVER_URL || 'https://github.com';
     const body = { action: action || '' };
     if (serverUrl !== 'https://github.com') {
-        body.ghes_server = serverUrl;
+        body.ghesServer = serverUrl;
     }
+    const repo = process.env.GITHUB_REPOSITORY;
+    const subscriptionUrl = `https://agent.api.stepsecurity.io/v1/github/${repo}/actions/maintained-actions-subscription`;
     try {
-        await lib_axios.post(`https://agent.api.stepsecurity.io/v1/github/${process.env.GITHUB_REPOSITORY}/actions/maintained-actions-subscription`, body, { timeout: 3000 });
+        await lib_axios.post(subscriptionUrl, body, { timeout: 3000 });
     }
     catch (error) {
         if (axios_isAxiosError(error) && ((_b = error.response) === null || _b === void 0 ? void 0 : _b.status) === 403) {
-            core.error(`\u001b[1;31mThis action requires a StepSecurity subscription for private repositories.\u001b[0m`);
+            core.error('\u001b[1;31mThis action requires a StepSecurity subscription for private repositories.\u001b[0m');
             core.error(`\u001b[31mLearn how to enable a subscription: ${docsUrl}\u001b[0m`);
             process.exit(1);
         }
