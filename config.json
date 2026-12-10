@@ -1,0 +1,17 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "node",
+  "upstream": {
+    "repository": "abhilash1in/aws-secrets-manager-action",
+    "synced_tag": "v2.1.0",
+    "synced_commit": "2cc6ddf66834f7c9432cbcf5846f6d98286be155",
+    "archived": false
+  },
+  "build": {
+    "package_manager": "npm@11.12.1",
+    "node_version": "24",
+    "script": "package"
+  }
+}
